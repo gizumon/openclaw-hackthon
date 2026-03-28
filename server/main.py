@@ -16,7 +16,7 @@ from fastapi import FastAPI, HTTPException, WebSocket
 from fastapi.responses import Response
 from pydantic import BaseModel
 
-from .call_handler import build_twiml, get_call_info, initiate_call
+from .call_handler import build_twiml, get_call_info, initiate_call, initiate_say_call
 from .config import config
 from .media_stream import handle_media_stream
 
@@ -33,9 +33,23 @@ class CallRequest(BaseModel):
     system_prompt: str = "あなたは役立つアシスタントです。簡潔に日本語で話してください。"
 
 
+class SayCallRequest(BaseModel):
+    to: str
+    message: str
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.post("/calls/say")
+def create_say_call(body: SayCallRequest):
+    """Initiate an outbound call that speaks a fixed message in Japanese."""
+    to = config.DEMO_PHONE_NUMBER or body.to
+    call_sid = initiate_say_call(to=to, message=body.message)
+    demo = bool(config.DEMO_PHONE_NUMBER)
+    return {"call_sid": call_sid, "status": "queued", "demo": demo, "to": to}
 
 
 @app.post("/calls")
