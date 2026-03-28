@@ -66,7 +66,7 @@ def create_call(body: CallRequest):
     return {"call_sid": call_sid, "session_id": session_id, "status": "queued", "demo": demo, "to": to}
 
 
-@app.get("/twiml/{session_id}")
+@app.api_route("/twiml/{session_id}", methods=["GET", "POST"])
 def get_twiml(session_id: str):
     """Return TwiML that connects Twilio to our media stream."""
     twiml = build_twiml(session_id)
