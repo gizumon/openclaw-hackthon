@@ -88,10 +88,10 @@ async def test_llm():
         ),
     )
     session = add_message(
-        session, Role.USER, "渋谷駅前から2名でタクシーを呼びたいです。"
+        session, Role.USER, "網走駅前から2名でタクシーを呼びたいです。"
     )
 
-    print("  ユーザー: 渋谷駅前から2名でタクシーを呼びたいです。")
+    print("  ユーザー: 網走駅前から2名でタクシーを呼びたいです。")
     print("  アシスタント: ", end="", flush=True)
 
     full = ""
@@ -116,7 +116,7 @@ async def test_stt():
     import audioop
     from server.stt.gemini_stt import transcribe_audio
 
-    test_text = "渋谷駅まで2名でお願いします"
+    test_text = "網走駅まで2名でお願いします"
     print(f"  テスト音声テキスト: {test_text!r}")
 
     # macOS say → AIFF → WAV(PCM16 8kHz) → mulaw
@@ -146,7 +146,7 @@ async def test_full_pipeline():
     from server.tts.gemini_tts import synthesize_speech
 
     # 1) STT
-    mulaw_chunks = _generate_test_audio("タクシーをお願いします。渋谷駅前です。")
+    mulaw_chunks = _generate_test_audio("タクシーをお願いします。網走駅前です。")
     transcript = await transcribe_audio(mulaw_chunks) if mulaw_chunks else ""
     print(f"  [STT] → {transcript!r}")
 
