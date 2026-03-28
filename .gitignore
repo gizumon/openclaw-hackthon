@@ -1,0 +1,10 @@
+.env
+
+.settings.local.json
+
+# Local output files (audio, logs, etc.)
+output/*
+!output/.gitkeep
+
+**/__pycache__/
+

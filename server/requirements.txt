@@ -1,0 +1,10 @@
+# audioop was removed in Python 3.13 — audioop-lts provides it back
+audioop-lts>=0.2.1
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-dotenv>=1.0.0
+twilio>=9.0.0
+google-genai>=1.0.0
+
+# Required only when LLM_PROVIDER=anthropic
+anthropic>=0.40.0
