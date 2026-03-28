@@ -63,7 +63,8 @@ def build_twiml(session_id: str) -> str:
     """Return TwiML that connects Twilio to our media stream WebSocket."""
     response = VoiceResponse()
     connect = Connect()
-    stream = Stream(url=f"{config.SERVER_URL}/media-stream/{session_id}")
+    ws_url = config.SERVER_URL.replace("https://", "wss://").replace("http://", "ws://")
+    stream = Stream(url=f"{ws_url}/media-stream/{session_id}")
     connect.append(stream)
     response.append(connect)
     return str(response)
