@@ -21,6 +21,26 @@ _pending: dict[str, str] = {}
 _calls: dict[str, dict] = {}
 
 
+def initiate_say_call(to: str, message: str) -> str:
+    """
+    Start an outbound call that speaks a fixed message using <Say>.
+    Returns call_sid.
+    """
+    twiml = (
+        '<Response>'
+        f'<Say language="ja-JP" voice="Polly.Mizuki">{message}</Say>'
+        '</Response>'
+    )
+    call = _twilio.calls.create(
+        to=to,
+        from_=config.TWILIO_PHONE_NUMBER,
+        twiml=twiml,
+    )
+    _calls[call.sid] = {"status": "queued", "messages": []}
+    logger.info(f"Say call initiated: sid={call.sid} to={to}")
+    return call.sid
+
+
 def initiate_call(to: str, system_prompt: str) -> tuple[str, str]:
     """
     Start an outbound call via Twilio.
@@ -43,7 +63,8 @@ def build_twiml(session_id: str) -> str:
     """Return TwiML that connects Twilio to our media stream WebSocket."""
     response = VoiceResponse()
     connect = Connect()
-    stream = Stream(url=f"{config.SERVER_URL}/media-stream/{session_id}")
+    ws_url = config.SERVER_URL.replace("https://", "wss://").replace("http://", "ws://")
+    stream = Stream(url=f"{ws_url}/media-stream/{session_id}")
     connect.append(stream)
     response.append(connect)
     return str(response)
